@@ -1,0 +1,23 @@
+* {
+    cursor: none !important;
+}
+
+.cursor-arrow {
+    position: fixed;
+    width: 60px;
+    height: 60px;
+
+    pointer-events: none;
+    z-index: 999999;
+
+    background-image: url("../images/mui.png");
+    background-size: contain;
+    background-repeat: no-repeat;
+
+    transform: translate(-2px, -2px);
+}
+
+.cursor-arrow.hand {
+    background-image: url("../images/tay.png");
+}
+

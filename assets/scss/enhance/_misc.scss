@@ -1,0 +1,41 @@
+// linh tinh: social / newsletter / parallax
+
+.team-card__social-link,
+.footer__social-link,
+.top-bar__social-link,
+.offcanvas-contact__social-link {
+    transition:
+        transform var(--dur-fast) var(--ease-bounce),
+        background-color 0.4s ease,
+        color 0.4s ease;
+}
+
+.team-card__social-link:hover,
+.footer__social-link:hover,
+.top-bar__social-link:hover,
+.offcanvas-contact__social-link:hover {
+    transform: translateY(-4px) rotate(-8deg);
+}
+
+
+.newsletter__submit i {
+    transition: transform var(--dur-fast) var(--ease-bounce);
+}
+
+.newsletter__submit:hover i {
+    transform: translateX(6px);
+}
+
+
+[data-parallax] {
+    will-change: transform;
+}
+
+/* Shape nền lắc lư mềm khi cuộn (bổ sung cho animate-* có sẵn) */
+.programs__shape,
+.services__shape,
+.student-age__shape--animal,
+.banner__circle {
+    will-change: transform;
+}
+

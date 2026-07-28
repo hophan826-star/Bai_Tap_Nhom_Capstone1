@@ -1,0 +1,30 @@
+.age-box {
+    transition: transform var(--dur-fast) var(--ease-bounce), box-shadow var(--dur-fast) ease;
+    will-change: transform;
+}
+
+.age-box:hover {
+    transform: translateY(-10px) scale(1.04);
+}
+
+.age-box--teal:hover {
+    box-shadow: 0 22px 40px -18px rgba(10, 99, 117, 0.8);
+}
+
+.age-box--primary:hover {
+    box-shadow: 0 22px 40px -18px rgba(247, 148, 30, 0.8);
+}
+
+.age-box--secondary:hover {
+    box-shadow: 0 22px 40px -18px rgba(28, 187, 180, 0.8);
+}
+
+.age-box--destructive:hover {
+    box-shadow: 0 22px 40px -18px rgba(237, 20, 91, 0.8);
+}
+
+.age-box--green:hover {
+    box-shadow: 0 22px 40px -18px rgba(115, 190, 72, 0.8);
+}
+
+

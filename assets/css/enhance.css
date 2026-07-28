@@ -1,0 +1,740 @@
+@charset "UTF-8";
+:root {
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-soft: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 0.35s;
+  --dur-mid: 0.6s;
+  --dur-slow: 1s;
+}
+
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--warm);
+  transition:
+    opacity 0.6s ease,
+    visibility 0.6s ease;
+}
+
+.loader.is-done {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.loader__dots {
+  display: flex;
+  gap: 14px;
+}
+
+.loader__dot {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  animation: loader-bounce 0.9s var(--ease-bounce) infinite;
+}
+
+.loader__dot:nth-child(1) {
+  background: var(--primary);
+  animation-delay: 0s;
+}
+
+.loader__dot:nth-child(2) {
+  background: var(--secondary);
+  animation-delay: 0.15s;
+}
+
+.loader__dot:nth-child(3) {
+  background: var(--destructive);
+  animation-delay: 0.3s;
+}
+
+.loader__dot:nth-child(4) {
+  background: var(--green);
+  animation-delay: 0.45s;
+}
+
+@keyframes loader-bounce {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  40% {
+    transform: translateY(-26px) scale(1.15);
+  }
+}
+* {
+  cursor: none !important;
+}
+
+.cursor-arrow {
+  position: fixed;
+  width: 60px;
+  height: 60px;
+  pointer-events: none;
+  z-index: 999999;
+  background-image: url("../images/mui.png");
+  background-size: contain;
+  background-repeat: no-repeat;
+  transform: translate(-2px, -2px);
+}
+
+.cursor-arrow.hand {
+  background-image: url("../images/tay.png");
+}
+
+[data-reveal] {
+  opacity: 0;
+  transition:
+    opacity var(--dur-mid) var(--ease-out-soft),
+    transform var(--dur-mid) var(--ease-out-soft);
+  will-change: opacity, transform;
+}
+
+[data-reveal="up"] {
+  transform: translateY(48px);
+}
+
+[data-reveal="down"] {
+  transform: translateY(-48px);
+}
+
+[data-reveal="left"] {
+  transform: translateX(-56px);
+}
+
+[data-reveal="right"] {
+  transform: translateX(56px);
+}
+
+[data-reveal="zoom"] {
+  transform: scale(0.85);
+}
+
+[data-reveal="flip"] {
+  transform: perspective(800px) rotateX(28deg);
+  transform-origin: bottom center;
+}
+
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Stagger: các phần tử con lộ lần lượt */
+[data-stagger] > * {
+  opacity: 0;
+  transform: translateY(40px) scale(0.97);
+  transition:
+    opacity var(--dur-mid) var(--ease-out-soft),
+    transform var(--dur-mid) var(--ease-bounce);
+  will-change: opacity, transform;
+}
+
+[data-stagger].is-visible > * {
+  opacity: 1;
+  transform: none;
+}
+
+.section-head__eyebrow,
+.about__content .section-head__eyebrow,
+.newsletter__eyebrow {
+  position: relative;
+  display: inline-block;
+}
+
+/* Chấm tròn nhỏ nảy cạnh eyebrow */
+.section-head__eyebrow::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 10px;
+  border-radius: 50%;
+  background: currentColor;
+  vertical-align: middle;
+  animation: eyebrow-pulse 1.6s var(--ease-in-out-soft) infinite;
+}
+
+@keyframes eyebrow-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.6);
+    opacity: 0.5;
+  }
+}
+/* Tiêu đề: hiệu ứng "chữ trượt lên" theo dòng khi reveal */
+.reveal-title {
+  overflow: hidden;
+  padding-bottom: 0.12em;
+}
+
+.reveal-title .line-inner {
+  display: block;
+  transform: translateY(115%);
+  transition: transform 0.9s var(--ease-out-soft);
+}
+
+.reveal-title.is-visible .line-inner {
+  transform: translateY(0);
+}
+
+.btn,
+.btn-rounded-full,
+.newsletter__submit {
+  transition:
+    transform var(--dur-fast) var(--ease-bounce),
+    box-shadow var(--dur-fast) ease,
+    color 0.5s ease,
+    background-color 0.5s ease;
+}
+
+.btn:hover,
+.btn-rounded-full:hover,
+.newsletter__submit:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px -10px rgba(247, 148, 30, 0.55);
+}
+
+.btn:active,
+.btn-rounded-full:active,
+.newsletter__submit:active {
+  transform: translateY(-1px) scale(0.97);
+}
+
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  transform: scale(0);
+  background: rgba(255, 255, 255, 0.55);
+  animation: ripple-out 0.65s var(--ease-out-soft);
+  pointer-events: none;
+  z-index: 1;
+}
+
+@keyframes ripple-out {
+  to {
+    transform: scale(3.2);
+    opacity: 0;
+  }
+}
+.program-card,
+.team-card,
+.service-card,
+.blog-card,
+.blog-card--feature,
+.counter-card {
+  transition:
+    transform var(--dur-fast) var(--ease-out-soft),
+    box-shadow var(--dur-fast) ease;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/* Nâng nhẹ khi hover cho card chưa có hiệu ứng nâng */
+.counter-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-3xl);
+  border-color: transparent;
+}
+
+.blog-card:hover,
+.blog-card--feature:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 24px 50px -20px rgba(19, 16, 34, 0.22);
+}
+
+/* Ảnh trong blog card phóng nhẹ khi hover */
+.blog-card__media {
+  overflow: hidden;
+  border-radius: 6px;
+}
+
+.blog-card--feature .blog-card__media {
+  border-radius: 10px 10px 0 0;
+}
+
+.blog-card__img {
+  transition: transform 0.7s var(--ease-out-soft);
+}
+
+.blog-card:hover .blog-card__img,
+.blog-card--feature:hover .blog-card__img {
+  transform: scale(1.08);
+}
+
+/* Icon program nảy khi hover */
+.program-card__icon {
+  transition:
+    transform var(--dur-fast) var(--ease-bounce),
+    background-color 0.5s ease,
+    color 0.5s ease;
+}
+
+.program-card:hover .program-card__icon {
+  transform: translateY(-50%) scale(1.12) rotate(-6deg);
+}
+
+@media (max-width: 1023px) {
+  .program-card:hover .program-card__icon {
+    transform: scale(1.12) rotate(-6deg);
+  }
+}
+/* Counter icon quay nhẹ + đổ bóng màu */
+.counter-card__icon {
+  transition: transform var(--dur-fast) var(--ease-bounce);
+}
+
+.counter-card:hover .counter-card__icon {
+  transform: rotate(8deg) scale(1.08);
+}
+
+/* Service card icon nảy */
+.service-card__icon {
+  display: inline-block;
+  transition: transform var(--dur-fast) var(--ease-bounce);
+}
+
+.service-card:hover .service-card__icon,
+.service-swiper .swiper-slide-active .service-card__icon {
+  transform: translateY(-6px) scale(1.1);
+}
+
+.portfolio-card {
+  transition: transform var(--dur-fast) var(--ease-out-soft);
+}
+
+.portfolio-card__img {
+  transition: transform 0.7s var(--ease-out-soft);
+}
+
+.portfolio-card:hover .portfolio-card__img {
+  transform: scale(1.06);
+}
+
+.portfolio-card__overlay {
+  transition:
+    opacity var(--dur-fast) ease,
+    visibility var(--dur-fast) ease,
+    transform var(--dur-fast) var(--ease-out-soft);
+}
+
+.portfolio-card:hover .portfolio-card__overlay {
+  opacity: 0.92;
+}
+
+.portfolio-card__link {
+  transition:
+    transform var(--dur-fast) var(--ease-bounce),
+    background-color 0.4s ease;
+}
+
+.portfolio-card__link:hover {
+  transform: translateX(-50%) rotate(45deg) scale(1.15);
+  background-color: var(--primary);
+}
+
+.portfolio-card__link:hover i {
+  color: var(--cream-foreground);
+}
+
+/* Tab lọc: gạch chân trượt + nảy khi active */
+.portfolio__filter-item {
+  transition:
+    transform var(--dur-fast) var(--ease-bounce),
+    background-color 0.4s ease,
+    color 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+.portfolio__filter-item:hover {
+  transform: translateY(-4px);
+}
+
+.portfolio__filter-item.is-active {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px -10px rgba(247, 148, 30, 0.6);
+}
+
+.age-box {
+  transition:
+    transform var(--dur-fast) var(--ease-bounce),
+    box-shadow var(--dur-fast) ease;
+  will-change: transform;
+}
+
+.age-box:hover {
+  transform: translateY(-10px) scale(1.04);
+}
+
+.age-box--teal:hover {
+  box-shadow: 0 22px 40px -18px rgba(10, 99, 117, 0.8);
+}
+
+.age-box--primary:hover {
+  box-shadow: 0 22px 40px -18px rgba(247, 148, 30, 0.8);
+}
+
+.age-box--secondary:hover {
+  box-shadow: 0 22px 40px -18px rgba(28, 187, 180, 0.8);
+}
+
+.age-box--destructive:hover {
+  box-shadow: 0 22px 40px -18px rgba(237, 20, 91, 0.8);
+}
+
+.age-box--green:hover {
+  box-shadow: 0 22px 40px -18px rgba(115, 190, 72, 0.8);
+}
+
+.nav__link {
+  position: relative;
+}
+
+.nav__item:not(.nav__item--has-drop) .nav__link::after,
+.nav__item--has-drop > .nav__link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--primary);
+  transition: width var(--dur-fast) var(--ease-out-soft);
+}
+
+.nav__item:hover > .nav__link::after {
+  width: 100%;
+}
+
+.nav__dropdown {
+  transform-origin: top center;
+}
+
+.nav__item--has-drop:hover .nav__dropdown {
+  animation: drop-in 0.4s var(--ease-bounce);
+}
+
+@keyframes drop-in {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scaleY(0.85);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scaleY(1);
+  }
+}
+.testimonial-card__rating i.fa-solid {
+  display: inline-block;
+  animation: star-pop 0.5s var(--ease-bounce) both;
+}
+
+.swiper-slide-active .testimonial-card__rating i:nth-child(1) {
+  animation-delay: 0.05s;
+}
+
+.swiper-slide-active .testimonial-card__rating i:nth-child(2) {
+  animation-delay: 0.12s;
+}
+
+.swiper-slide-active .testimonial-card__rating i:nth-child(3) {
+  animation-delay: 0.19s;
+}
+
+.swiper-slide-active .testimonial-card__rating i:nth-child(4) {
+  animation-delay: 0.26s;
+}
+
+@keyframes star-pop {
+  0% {
+    transform: scale(0) rotate(-40deg);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1) rotate(0);
+    opacity: 1;
+  }
+}
+.accordion-item {
+  transition:
+    box-shadow var(--dur-fast) ease,
+    border-color 0.4s ease;
+}
+
+.accordion-item[data-open="true"] {
+  box-shadow: 0 16px 34px -20px rgba(28, 187, 180, 0.5);
+  border-color: transparent;
+}
+
+.accordion-item__icon {
+  transition:
+    background-color 0.4s ease,
+    transform var(--dur-fast) var(--ease-bounce);
+}
+
+.accordion-item[data-open="true"] .accordion-item__icon {
+  transform: rotate(180deg);
+}
+
+.team-card__social-link,
+.footer__social-link,
+.top-bar__social-link,
+.offcanvas-contact__social-link {
+  transition:
+    transform var(--dur-fast) var(--ease-bounce),
+    background-color 0.4s ease,
+    color 0.4s ease;
+}
+
+.team-card__social-link:hover,
+.footer__social-link:hover,
+.top-bar__social-link:hover,
+.offcanvas-contact__social-link:hover {
+  transform: translateY(-4px) rotate(-8deg);
+}
+
+.newsletter__submit i {
+  transition: transform var(--dur-fast) var(--ease-bounce);
+}
+
+.newsletter__submit:hover i {
+  transform: translateX(6px);
+}
+
+[data-parallax] {
+  will-change: transform;
+}
+
+/* Shape nền lắc lư mềm khi cuộn (bổ sung cho animate-* có sẵn) */
+.programs__shape,
+.services__shape,
+.student-age__shape--animal,
+.banner__circle {
+  will-change: transform;
+}
+
+.footer__scroll-up {
+  transition:
+    transform var(--dur-fast) var(--ease-bounce),
+    opacity 0.4s ease;
+}
+
+.footer__scroll-up:hover {
+  transform: translateX(-50%) translateY(-6px) scale(1.1);
+}
+
+/* TODO: cái media này trùng rule ở trên, xoá được */
+@media (min-width: 1280px) {
+  .footer__scroll-up:hover {
+    transform: translateX(-50%) translateY(-6px) scale(1.1);
+  }
+}
+.banner__title-bold--red {
+  background: linear-gradient(
+    120deg,
+    var(--destructive) 0%,
+    var(--primary) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-size: 200% auto;
+  animation: gradient-slide 4s linear infinite;
+}
+
+@keyframes gradient-slide {
+  to {
+    background-position: 200% center;
+  }
+}
+/* Read-more mũi tên trượt mượt (đồng bộ toàn site) */
+.read-more__icon {
+  transition:
+    transform var(--dur-fast) var(--ease-bounce),
+    color 0.5s ease;
+}
+
+.read-more:hover .read-more__icon {
+  transform: translateX(6px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal],
+  [data-stagger] > * {
+    transition-duration: 0.001s;
+  }
+  .loader__dot {
+    animation-duration: 1.4s;
+  }
+}
+/* 
+   Liquid Button - bản gốc của Tamino Martinius
+   https://dribbble.com/TaminoMartinius
+    */
+/*
+
+liquid-button - Liquid button - holder + canvas blob
+
+*/
+.liquid-holder {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+}
+
+/* Khi liquid bật (desktop): ẩn diện mạo nút gốc, giữ vùng bấm.
+   Canvas vẽ đè lên và bắt chuột */
+.liquid-holder.is-liquid-on .liquid-original.liquid-btn {
+  position: relative;
+  z-index: 1;
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  color: transparent !important;
+  transform: none !important;
+}
+
+.liquid-holder.is-liquid-on .liquid-original.liquid-btn::after {
+  display: none !important;
+}
+
+/* Canvas: JS đặt left/top = tâm nút gốc, transform lùi nửa kích thước
+   canvas để tâm canvas trùng tâm nút (blob nở đều, không lệch) */
+.liquid-canvas {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  pointer-events: auto;
+}
+
+/* Khi liquid TẮT (mobile/tablet): không có canvas, nút gốc hiển thị
+   bình thường - không cần thêm gì */
+body.has-custom-cursor .liquid-canvas {
+  cursor: none;
+}
+
+.header {
+  top: 0 !important; /* luôn dính đỉnh, không bao giờ âm */
+}
+
+.top-bar {
+  overflow: hidden;
+  max-height: 60px;
+  transition:
+    max-height 0.4s var(--ease-out-soft),
+    opacity 0.3s ease,
+    padding 0.3s ease;
+}
+
+/* Khi cuộn xuống: top-bar co lại & mờ đi, main-bar ở lại */
+.header.is-collapsed .top-bar {
+  max-height: 0;
+  opacity: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+/* phải !important vì bị style.css đè, chưa kịp sửa gốc */
+.services__inner::after {
+  background: linear-gradient(135deg, #fff0e5 0%, #d5f4f2 100%) !important;
+}
+
+.service-card {
+  background-color: #ffffff;
+  border: 2px solid #e9eef0;
+}
+
+.service-card:hover,
+.service-swiper .swiper-slide-active > .service-card {
+  background-color: #ffffff;
+  border-color: var(--secondary);
+  box-shadow: 0 20px 44px -18px rgba(28, 187, 180, 0.45);
+}
+
+/* Slide & card đồng đều chiều cao, căn giữa dọc */
+.service-swiper .swiper-slide {
+  height: auto;
+  display: flex;
+  align-items: center;
+}
+
+.service-card {
+  width: 100%;
+  min-height: 320px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Icon trong khối tròn - MỖI CARD MỘT MÀU thương hiệu */
+.service-card__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 92px;
+  height: 92px;
+  border-radius: 20px;
+  font-size: 46px !important;
+  transition:
+    transform var(--dur-fast) var(--ease-bounce),
+    background var(--theme-ease),
+    color var(--theme-ease);
+}
+
+/* variant màu icon */
+.service-card__icon.sc--primary {
+  background: rgba(247, 148, 30, 0.15);
+  color: var(--primary);
+}
+
+.service-card__icon.sc--secondary {
+  background: rgba(28, 187, 180, 0.15);
+  color: var(--secondary);
+}
+
+.service-card__icon.sc--destructive {
+  background: rgba(237, 20, 91, 0.15);
+  color: var(--destructive);
+}
+
+.service-card__icon.sc--green {
+  background: rgba(115, 190, 72, 0.15);
+  color: var(--green);
+}
+
+/* Khi active/hover: khối icon tô đầy màu của chính nó, chữ trắng */
+.service-card:hover .service-card__icon.sc--primary,
+.service-swiper .swiper-slide-active .service-card__icon.sc--primary {
+  background: var(--primary);
+  color: #fff;
+}
+
+.service-card:hover .service-card__icon.sc--secondary,
+.service-swiper .swiper-slide-active .service-card__icon.sc--secondary {
+  background: var(--secondary);
+  color: #fff;
+}
+
+.service-card:hover .service-card__icon.sc--destructive,
+.service-swiper .swiper-slide-active .service-card__icon.sc--destructive {
+  background: var(--destructive);
+  color: #fff;
+}
+
+.service-card:hover .service-card__icon.sc--green,
+.service-swiper .swiper-slide-active .service-card__icon.sc--green {
+  background: var(--green);
+  color: #fff;
+} /*# sourceMappingURL=enhance.css.map */

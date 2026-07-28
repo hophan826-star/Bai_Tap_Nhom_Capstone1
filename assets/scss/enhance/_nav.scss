@@ -1,0 +1,42 @@
+// underline trượt + dropdown
+.nav__link {
+    position: relative;
+}
+
+.nav__item:not(.nav__item--has-drop) .nav__link::after,
+.nav__item--has-drop > .nav__link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    width: 0;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--primary);
+    transition: width var(--dur-fast) var(--ease-out-soft);
+}
+
+.nav__item:hover > .nav__link::after {
+    width: 100%;
+}
+
+.nav__dropdown {
+    transform-origin: top center;
+}
+
+.nav__item--has-drop:hover .nav__dropdown {
+    animation: drop-in 0.4s var(--ease-bounce);
+}
+
+@keyframes drop-in {
+    0% {
+        opacity: 0;
+        transform: translateY(10px) scaleY(0.85);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scaleY(1);
+    }
+}
+
+

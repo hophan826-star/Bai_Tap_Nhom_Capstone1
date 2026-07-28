@@ -1,0 +1,197 @@
+.student-age__band {
+    background-color: var(--warm);
+    padding-block: 80px;
+    position: relative;
+    z-index: 1;
+}
+
+.student-age__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    align-items: center;
+    gap: 40px;
+}
+
+.student-age__intro {
+    max-width: 460px;
+}
+
+.student-age__text {
+    padding-top: 20px;
+    padding-bottom: 30px;
+}
+
+.student-age__boxes {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.student-age__col {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.student-age__col--offset {
+    margin-top: 110px;
+    align-items: flex-end;
+}
+
+.student-age__col--center {
+    align-self: center;
+}
+
+.age-box {
+    border-radius: 10px;
+    padding: 28px 20px;
+    max-width: 190px;
+    max-height: 190px;
+}
+
+.age-box--teal {
+    background-color: #0a6375;
+    max-width: 300px;
+    max-height: 300px;
+}
+
+.age-box--primary {
+    background-color: var(--primary);
+}
+
+.age-box--secondary {
+    background-color: var(--secondary);
+}
+
+.age-box--destructive {
+    background-color: var(--destructive);
+}
+
+.age-box--green {
+    background-color: var(--green);
+}
+
+.age-box__label {
+    font-family: var(--font-body);
+    color: var(--cream-foreground);
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 130%;
+    text-align: center;
+    max-width: 80px;
+}
+
+.age-box--teal .age-box__label {
+    line-height: 140%;
+}
+
+.student-age__shape {
+    position: absolute;
+    z-index: -1;
+}
+
+.student-age__shape--tree {
+    left: 0;
+    bottom: 0;
+    display: none;
+}
+
+.student-age__shape--animal {
+    top: 20px;
+    right: 67px;
+    width: 128px;
+    z-index: auto;
+}
+
+@media (min-width: 640px) {
+    .student-age__boxes {
+        flex-wrap: nowrap;
+        gap: 16px;
+    }
+
+    .student-age__col {
+        gap: 16px;
+    }
+}
+
+@media (min-width: 768px) {
+    .student-age__boxes {
+        gap: 30px;
+    }
+
+    .student-age__col {
+        gap: 30px;
+    }
+
+    .age-box {
+        padding-inline: 24px;
+    }
+
+    .age-box__label {
+        font-size: 24px;
+        max-width: 100px;
+    }
+}
+
+@media (min-width: 1024px) {
+    .student-age__band {
+        padding-block: 120px;
+    }
+
+    .student-age__grid {
+        grid-template-columns: 37% auto;
+    }
+
+    .student-age__boxes {
+        justify-content: space-between;
+    }
+
+    .age-box {
+        padding: 36px 32px;
+    }
+
+    .age-box--teal {
+        padding: 40px;
+    }
+
+    .age-box__label {
+        font-size: 32px;
+        max-width: 111px;
+    }
+
+    .student-age__shape--animal {
+        top: 64px;
+        width: 192px;
+    }
+}
+
+@media (min-width: 1280px) {
+    .student-age__grid {
+        gap: 80px;
+    }
+
+    .age-box {
+        padding: 53px 40px;
+    }
+
+    .age-box--teal {
+        padding: 80px 85px;
+    }
+
+    .student-age__shape--tree {
+        display: block;
+    }
+}
+
+@media (min-width: 1536px) {
+    .student-age__shape--tree {
+        left: 60px;
+    }
+
+    .student-age__shape--animal {
+        top: 120px;
+        width: auto;
+    }
+}

@@ -1,0 +1,22 @@
+// entry cho style.css
+@use "base/tokens";
+@use "base/reset";
+@use "layout/helpers";
+@use "components/section-head";
+@use "components/buttons";
+@use "components/animations";
+@use "base/utilities";
+@use "sections/header";
+@use "sections/banner";
+@use "sections/counter";
+@use "sections/about";
+@use "sections/programs";
+@use "sections/portfolio";
+@use "sections/service";
+@use "sections/faq";
+@use "sections/team";
+@use "sections/student-age";
+@use "sections/testimonial";
+@use "sections/blog";
+@use "sections/newsletter";
+@use "sections/footer";

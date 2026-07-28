@@ -1,0 +1,55 @@
+.portfolio-card {
+    transition: transform var(--dur-fast) var(--ease-out-soft);
+}
+
+.portfolio-card__img {
+    transition: transform 0.7s var(--ease-out-soft);
+}
+
+.portfolio-card:hover .portfolio-card__img {
+    transform: scale(1.06);
+}
+
+.portfolio-card__overlay {
+    transition:
+        opacity var(--dur-fast) ease,
+        visibility var(--dur-fast) ease,
+        transform var(--dur-fast) var(--ease-out-soft);
+}
+
+.portfolio-card:hover .portfolio-card__overlay {
+    opacity: 0.92;
+}
+
+.portfolio-card__link {
+    transition: transform var(--dur-fast) var(--ease-bounce),
+        background-color 0.4s ease;
+}
+
+.portfolio-card__link:hover {
+    transform: translateX(-50%) rotate(45deg) scale(1.15);
+    background-color: var(--primary);
+}
+
+.portfolio-card__link:hover i {
+    color: var(--cream-foreground);
+}
+
+/* Tab lọc: gạch chân trượt + nảy khi active */
+.portfolio__filter-item {
+    transition:
+        transform var(--dur-fast) var(--ease-bounce),
+        background-color 0.4s ease,
+        color 0.4s ease,
+        box-shadow 0.4s ease;
+}
+
+.portfolio__filter-item:hover {
+    transform: translateY(-4px);
+}
+
+.portfolio__filter-item.is-active {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px -10px rgba(247, 148, 30, 0.6);
+}
+

@@ -1,0 +1,47 @@
+.section-head__eyebrow,
+.about__content .section-head__eyebrow,
+.newsletter__eyebrow {
+    position: relative;
+    display: inline-block;
+}
+
+/* Chấm tròn nhỏ nảy cạnh eyebrow */
+.section-head__eyebrow::before {
+    content: "";
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-right: 10px;
+    border-radius: 50%;
+    background: currentColor;
+    vertical-align: middle;
+    animation: eyebrow-pulse 1.6s var(--ease-in-out-soft) infinite;
+}
+
+@keyframes eyebrow-pulse {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.6);
+        opacity: 0.5;
+    }
+}
+
+/* Tiêu đề: hiệu ứng "chữ trượt lên" theo dòng khi reveal */
+.reveal-title {
+    overflow: hidden;
+    padding-bottom: 0.12em;
+}
+
+.reveal-title .line-inner {
+    display: block;
+    transform: translateY(115%);
+    transition: transform 0.9s var(--ease-out-soft);
+}
+
+.reveal-title.is-visible .line-inner {
+    transform: translateY(0);
+}
+

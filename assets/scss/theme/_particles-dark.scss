@@ -1,0 +1,104 @@
+// 4. PARTICLE DARK - sao lấp lánh
+body.dark .particle {
+  background: #fff !important;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  box-shadow: 0 0 6px 1px rgba(255, 255, 255, 0.8);
+  /* dừng bay lên, chuyển sang nhấp nháy */
+  animation-name: star-twinkle;
+  bottom: auto;
+}
+
+body.dark .particle:nth-child(3n) {
+  background: #ffe9a8 !important;
+  box-shadow: 0 0 6px 1px rgba(255, 224, 130, 0.9);
+}
+
+body.dark .particle:nth-child(5n) {
+  width: 4px;
+  height: 4px;
+}
+
+@keyframes star-twinkle {
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.35);
+  }
+}
+
+/* 
+   SAO BĂNG - vệt sáng vụt chéo qua màn, chỉ hiện ở dark mode.
+   Các phần tử .shooting-star do theme.js tạo động.
+    */
+.shooting-star-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.shooting-star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 8px 2px rgba(255, 255, 255, 0.9);
+  opacity: 0;
+  /* đuôi sao băng: vệt sáng kéo dài về phía sau */
+  animation: shooting linear forwards;
+}
+
+.shooting-star::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 0;
+  width: 140px;
+  height: 2px;
+  transform: translateY(-50%);
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.85) 100%
+  );
+  border-radius: 2px;
+}
+
+/* sao băng chạy từ trên-trái xuống dưới-phải (chéo 45°) */
+@keyframes shooting {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(45deg) scale(0.6);
+  }
+  10% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(480px, 480px) rotate(45deg) scale(1);
+  }
+}
+
+/* một ít biến thể màu ấm cho đẹp */
+.shooting-star--gold {
+  background: #ffe9a8;
+  box-shadow: 0 0 8px 2px rgba(255, 224, 130, 0.9);
+}
+.shooting-star--gold::before {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 224, 130, 0) 0%,
+    rgba(255, 224, 130, 0.85) 100%
+  );
+}

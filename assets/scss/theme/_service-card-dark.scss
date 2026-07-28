@@ -1,0 +1,21 @@
+body.dark .services__inner::after {
+    background: #1b1e27 !important;
+}
+
+body.dark .service-card {
+    background-color: #20242e !important;
+    border-color: #313746 !important;
+}
+
+body.dark .service-card:hover,
+body.dark .service-swiper .swiper-slide-active > .service-card {
+    background-color: #272c38 !important;
+    border-color: var(--secondary) !important;
+    box-shadow: 0 20px 44px -18px rgba(28, 187, 180, 0.5) !important;
+}
+
+/* icon variant: nền đậm hơn chút để nổi trên nền tối */
+body.dark .service-card__icon.sc--primary { background: rgba(247, 148, 30, 0.22); }
+body.dark .service-card__icon.sc--secondary { background: rgba(28, 187, 180, 0.22); }
+body.dark .service-card__icon.sc--destructive { background: rgba(237, 20, 91, 0.22); }
+body.dark .service-card__icon.sc--green { background: rgba(115, 190, 72, 0.22); }

@@ -1,0 +1,126 @@
+.newsletter {
+    background: linear-gradient(180deg, rgba(238, 255, 200, 0.00) 0%, #e9ffb6 100%);
+    overflow-x: hidden;
+}
+
+.newsletter__bg {
+    background-image: url("../images/newsletter/bg-img.png");
+    background-position: bottom;
+    background-repeat: no-repeat;
+    background-size: contain;
+}
+
+.newsletter__grid {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.newsletter__media {
+    max-width: 598px;
+    width: 100%;
+    order: 1;
+    animation: left-right 2s linear infinite;
+}
+
+.newsletter__media-inner {
+    background-image: url("../images/shapes/egg-shap.png");
+    background-repeat: no-repeat;
+    background-position: bottom;
+    background-size: contain;
+}
+
+.newsletter__media-inner img {
+    margin-inline: auto;
+}
+
+.newsletter__content {
+    order: 0;
+}
+
+.newsletter__eyebrow {
+    font-family: var(--font-accent);
+    font-size: 19px;
+    color: var(--muted-foreground);
+}
+
+.newsletter__title {
+    font-weight: 700;
+    font-size: 24px;
+    line-height: 110%;
+}
+
+.newsletter__form {
+    position: relative;
+    margin-top: 20px;
+}
+
+.newsletter__input {
+    border-radius: 10px;
+    border: 1px solid #000;
+    padding-left: 24px;
+    padding-block: 16px;
+    max-height: 80px;
+    width: 100%;
+    outline: none;
+}
+
+.newsletter__submit {
+    background-color: var(--primary);
+    color: var(--cream-foreground);
+    border-radius: 10px;
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 20px 30px;
+    max-height: 60px;
+    z-index: 10;
+    overflow: hidden;
+}
+
+@media (min-width: 768px) {
+    .newsletter__title {
+        font-size: 28px;
+        line-height: 120%;
+    }
+}
+
+@media (min-width: 1024px) {
+    .newsletter__grid {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .newsletter__media {
+        order: 0;
+    }
+
+    .newsletter__content {
+        max-width: 530px;
+        order: 1;
+    }
+
+    .newsletter__title {
+        font-size: 32px;
+        line-height: 130%;
+    }
+
+    .newsletter__form {
+        margin-top: 40px;
+    }
+
+    .newsletter__input {
+        padding-block: 28px;
+    }
+}
+
+@media (max-width: 1024px) {
+    .newsletter__submit {
+        padding: 10px 20px;
+    }
+}

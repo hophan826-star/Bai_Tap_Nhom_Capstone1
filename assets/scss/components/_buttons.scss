@@ -1,0 +1,108 @@
+/* nút chung: .btn + .btn-rounded-full */
+.btn {
+    position: relative;
+    z-index: 10;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.5s ease-in-out;
+    padding: 20px 30px;
+    border-radius: 6px;
+    overflow: hidden;
+    max-height: 60px;
+    line-height: normal;
+}
+
+.btn::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    background-color: var(--secondary);
+    width: 0%;
+    height: 100%;
+    z-index: -1;
+    transition: all 0.5s ease-in-out;
+    border-radius: 6px;
+}
+
+.btn:hover::after {
+    width: 100%;
+}
+
+.btn:hover {
+    color: var(--cream-foreground);
+}
+
+.btn--after-green::after {
+    background-color: var(--green);
+}
+
+/* Biến thể màu nền */
+.btn--green {
+    background-color: var(--green);
+    color: var(--cream-foreground);
+}
+
+.btn--primary {
+    background-color: var(--primary);
+    color: var(--cream-foreground);
+}
+
+.btn--secondary {
+    background-color: var(--secondary);
+    color: var(--cream-foreground);
+}
+
+.btn--outline {
+    border: 1px solid #e5e7eb;
+}
+
+.btn--outline-secondary {
+    border: 1px solid var(--secondary);
+    padding: 20px 30px;
+    max-height: 60px;
+    min-width: 160px;
+    white-space: nowrap;
+}
+
+.btn-rounded-full {
+    max-height: 60px;
+    z-index: 10;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.5s ease-in-out;
+    padding: 20px 30px;
+    border-radius: 45px;
+    background-color: var(--primary);
+    color: var(--cream-foreground);
+    line-height: normal;
+    border: 2px solid transparent;
+}
+
+.btn-rounded-full--destructive {
+    background-color: var(--destructive);
+}
+
+.btn-rounded-full:hover {
+    background-color: transparent;
+    color: var(--primary-foreground);
+    border: 2px solid var(--primary);
+}
+
+.btn-rounded-full--destructive:hover {
+    border-color: var(--destructive);
+    color: var(--destructive-foreground);
+}
+
+@media (max-width: 1024px) {
+
+    .btn,
+    .btn-rounded-full {
+        padding: 10px 30px;
+    }
+}
+

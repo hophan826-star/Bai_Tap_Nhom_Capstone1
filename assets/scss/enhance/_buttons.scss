@@ -1,0 +1,24 @@
+.btn,
+.btn-rounded-full,
+.newsletter__submit {
+    transition:
+        transform var(--dur-fast) var(--ease-bounce),
+        box-shadow var(--dur-fast) ease,
+        color 0.5s ease,
+        background-color 0.5s ease;
+}
+
+.btn:hover,
+.btn-rounded-full:hover,
+.newsletter__submit:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 30px -10px rgba(247, 148, 30, 0.55);
+}
+
+.btn:active,
+.btn-rounded-full:active,
+.newsletter__submit:active {
+    transform: translateY(-1px) scale(0.97);
+}
+
+

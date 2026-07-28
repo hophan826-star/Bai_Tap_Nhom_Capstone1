@@ -1,0 +1,17 @@
+.accordion-item {
+    transition: box-shadow var(--dur-fast) ease, border-color 0.4s ease;
+}
+
+.accordion-item[data-open="true"] {
+    box-shadow: 0 16px 34px -20px rgba(28, 187, 180, 0.5);
+    border-color: transparent;
+}
+
+.accordion-item__icon {
+    transition: background-color 0.4s ease, transform var(--dur-fast) var(--ease-bounce);
+}
+
+.accordion-item[data-open="true"] .accordion-item__icon {
+    transform: rotate(180deg);
+}
+

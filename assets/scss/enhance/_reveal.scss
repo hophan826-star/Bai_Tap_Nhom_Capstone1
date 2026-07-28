@@ -1,0 +1,50 @@
+// scroll reveal - data-reveal các hướng
+[data-reveal] {
+    opacity: 0;
+    transition: opacity var(--dur-mid) var(--ease-out-soft), transform var(--dur-mid) var(--ease-out-soft);
+    will-change: opacity, transform;
+}
+
+[data-reveal="up"] {
+    transform: translateY(48px);
+}
+
+[data-reveal="down"] {
+    transform: translateY(-48px);
+}
+
+[data-reveal="left"] {
+    transform: translateX(-56px);
+}
+
+[data-reveal="right"] {
+    transform: translateX(56px);
+}
+
+[data-reveal="zoom"] {
+    transform: scale(0.85);
+}
+
+[data-reveal="flip"] {
+    transform: perspective(800px) rotateX(28deg);
+    transform-origin: bottom center;
+}
+
+[data-reveal].is-visible {
+    opacity: 1;
+    transform: none;
+}
+
+/* Stagger: các phần tử con lộ lần lượt */
+[data-stagger] > * {
+    opacity: 0;
+    transform: translateY(40px) scale(0.97);
+    transition: opacity var(--dur-mid) var(--ease-out-soft), transform var(--dur-mid) var(--ease-bounce);
+    will-change: opacity, transform;
+}
+
+[data-stagger].is-visible > * {
+    opacity: 1;
+    transform: none;
+}
+

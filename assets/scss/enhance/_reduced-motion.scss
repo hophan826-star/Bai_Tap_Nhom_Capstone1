@@ -1,0 +1,10 @@
+@media (prefers-reduced-motion: reduce) {
+    [data-reveal],
+    [data-stagger] > * {
+        transition-duration: 0.001s;
+    }
+    .loader__dot {
+        animation-duration: 1.4s;
+    }
+}
+

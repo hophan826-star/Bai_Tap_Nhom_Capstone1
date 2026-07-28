@@ -1,0 +1,218 @@
+// section service + swiper
+.services {
+    padding-block: 60px;
+    position: relative;
+    background-color: var(--warm);
+}
+
+.services__inner {
+    position: relative;
+}
+
+.services__inner::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: calc(100% - 279px);
+    height: calc(100% - 120px);
+    border-radius: 10px;
+    z-index: -1;
+    background-color: transparent;
+}
+
+.services__head {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.services__head-left {
+    flex: 0 0 auto;
+}
+
+.services__head-right {
+    flex: 0 0 auto;
+}
+
+.services__body {
+    display: block;
+}
+
+.services__aside {
+    flex: 0 0 auto;
+}
+
+.services__aside-inner {
+    position: relative;
+    margin-top: 20px;
+}
+
+.services__cta {
+    margin-top: 20px;
+}
+
+.services__cta i {
+    color: var(--secondary-foreground);
+    transition: all 0.5s;
+}
+
+.services__cta:hover i {
+    color: var(--cream-foreground);
+}
+
+.services__slider-wrap {
+    flex: 0 0 auto;
+    margin-top: 24px;
+}
+
+.service-card {
+    border-radius: 10px;
+    padding: 36px 30px;
+    background-color: transparent;
+    transition: all 0.5s;
+    margin: 10px;
+}
+
+.service-card:hover {
+    background-color: var(--background);
+    box-shadow: var(--shadow-3xl);
+}
+
+.service-card__icon {
+    font-size: 65px;
+    color: var(--green-foreground);
+}
+
+.service-card__title {
+    margin-top: 20px;
+}
+
+.service-card__title a {
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 141%;
+    transition: all 0.5s;
+}
+
+.service-card:hover .service-card__title a {
+    color: var(--green-foreground);
+}
+
+.service-card__footer {
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.5s;
+}
+
+.service-card:hover .service-card__footer {
+    opacity: 1;
+    visibility: visible;
+}
+
+.service-card__text {
+    margin-top: 15px;
+}
+
+/* Slide đang active của Swiper: nền + footer hiển thị */
+.service-swiper .swiper-slide-active > .service-card {
+    background-color: var(--background);
+}
+
+.service-swiper .swiper-slide-active .service-card__footer {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Pagination của service swiper */
+.services .swiper-pagination-bullets.swiper-pagination-horizontal {
+    left: 0;
+    top: 0;
+    width: auto;
+}
+
+.services .swiper-pagination-bullet {
+    height: 5px;
+    width: 15px;
+    border-radius: 10px;
+}
+
+.services .swiper-pagination-bullet-active {
+    width: 33px;
+    background-color: var(--secondary);
+}
+
+.services__shape {
+    position: absolute;
+    left: 16px;
+    bottom: 12px;
+    display: none;
+}
+
+@media (min-width: 640px) {
+    .services__shape {
+        display: block;
+    }
+}
+
+@media (min-width: 1024px) {
+    .services {
+        background-color: transparent;
+    }
+
+    .services__inner::after {
+        background-color: var(--warm);
+    }
+
+    .services__head {
+        flex-direction: row;
+        align-items: center;
+    }
+
+    .services__head-left {
+        width: 30%;
+    }
+
+    .services__head-right {
+        width: 50%;
+    }
+
+    .services__body {
+        display: flex;
+        justify-content: space-between;
+    }
+
+    .services__aside {
+        width: 25%;
+    }
+
+    .services__aside-inner {
+        margin-top: 30px;
+    }
+
+    .services__cta {
+        margin-top: 40px;
+    }
+
+    .services__slider-wrap {
+        width: 70%;
+        margin-top: 0;
+    }
+
+    .service-card__title {
+        max-width: 176px;
+    }
+
+    .service-card__title a {
+        font-size: 24px;
+    }
+
+    .service-card__text {
+        max-width: 223px;
+    }
+
+    .services__shape {
+        left: 96px;
+        bottom: 80px;
+    }
+}

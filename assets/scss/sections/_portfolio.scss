@@ -1,0 +1,262 @@
+.portfolio__tabs {
+  padding-top: 40px;
+}
+
+.portfolio__filter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.portfolio__filter-item {
+  padding: 10px 20px;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-gray);
+  border: 1px solid var(--border-soft);
+  border-radius: 10px;
+  font-family: var(--font-heading);
+  cursor: pointer;
+  transition: all 0.5s;
+}
+
+.portfolio__filter-item:hover {
+  background-color: var(--primary);
+  color: var(--cream-foreground);
+}
+
+/* Tab đang active - bản gốc: .portfolio .active-tab dùng primary,
+   nhưng phần tử đầu tiên khởi tạo bằng .active-tab (không class education). */
+.portfolio__filter-item.is-active {
+  background-color: var(--primary);
+  color: var(--cream-foreground);
+}
+
+.portfolio__stage {
+  margin-top: 64px;
+  overflow: hidden;
+  position: relative;
+}
+
+.portfolio__group {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 16px;
+  transition: all 0.5s;
+}
+
+/* Nhóm đầu tiên hiển thị (relative), các nhóm còn lại xếp chồng tuyệt đối */
+.portfolio__group--active {
+  position: relative;
+  top: 0;
+  left: 0;
+  transform: translateY(0);
+  grid-auto-rows: 277px;
+}
+
+.portfolio__group--stacked {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: translateY(40px);
+  visibility: hidden;
+  opacity: 0;
+}
+
+.portfolio__group--rows277 {
+  grid-auto-rows: 277px;
+}
+
+/* Trạng thái JS bật */
+.portfolio__group.is-shown {
+  position: relative;
+  visibility: visible;
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.portfolio__group.is-hidden-card {
+  position: absolute;
+  visibility: hidden;
+  transform: translateY(40px);
+  opacity: 0;
+}
+
+.portfolio-card {
+  position: relative;
+  grid-column: 1 / -1;
+}
+
+.portfolio-card__img {
+  width: 100%;
+  height: 100%;
+  max-height: 300px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.portfolio-card__overlay {
+  padding-inline: 30px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  height: calc(100% - 60px);
+  width: calc(100% - 60px);
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.5s;
+  background-color: var(--primary);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.portfolio-card:hover .portfolio-card__overlay {
+  visibility: visible;
+  opacity: 0.8;
+}
+
+.portfolio-card__title {
+  text-align: center;
+}
+
+.portfolio-card__title a {
+  color: var(--cream-foreground);
+  font-size: 24px;
+  font-weight: 500;
+}
+
+.portfolio-card__sub {
+  color: var(--cream-foreground);
+}
+
+.portfolio-card__link {
+  background-color: var(--background);
+  width: 44px;
+  height: 44px;
+  border-radius: 9999px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  position: absolute;
+  bottom: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  overflow: hidden;
+}
+
+.portfolio-card__link i {
+  color: var(--destructive-foreground);
+}
+
+/*  Column spans (tái tạo lưới 12 cột của bản gốc)  */
+
+.pc--edu-1 {
+  grid-column: 1 / -1;
+}
+
+.pc--edu-2,
+.pc--edu-3,
+.pc--edu-4,
+.pc--edu-5 {
+  grid-column: 1 / -1;
+}
+
+/* group school (rows 453 → 2 hàng) */
+.pc--sc-1,
+.pc--sc-2,
+.pc--sc-3,
+.pc--sc-4 {
+  grid-column: 1 / -1;
+}
+
+/* group child (rows 453) */
+.pc--ch-1,
+.pc--ch-2 {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 640px) {
+  .portfolio__group--rows453 {
+    grid-auto-rows: 453px;
+  }
+
+  .portfolio-card--453 {
+    max-height: 453px;
+  }
+
+  .portfolio-card__img {
+    max-height: 100%;
+  }
+
+  .pc--edu-1 {
+    grid-column: 1 / 7;
+    grid-row: span 2;
+  }
+  .pc--edu-2 {
+    grid-column: 7 / 13;
+  }
+  .pc--edu-3 {
+    grid-column: 7 / 13;
+  }
+  .pc--edu-4 {
+    grid-column: 1 / 7;
+  }
+  .pc--edu-5 {
+    grid-column: 7 / 13;
+  }
+
+  .pc--sc-1 {
+    grid-column: 1 / 8;
+  }
+  .pc--sc-2 {
+    grid-column: 8 / 13;
+  }
+  .pc--sc-3 {
+    grid-column: 1 / 7;
+  }
+  .pc--sc-4 {
+    grid-column: 7 / 13;
+  }
+
+  .pc--ch-1 {
+    grid-column: 1 / 8;
+  }
+  .pc--ch-2 {
+    grid-column: 8 / 13;
+  }
+}
+
+@media (min-width: 768px) {
+  .portfolio__filter {
+    gap: 30px;
+  }
+
+  .pc--edu-1 {
+    grid-column: 1 / 5;
+  }
+  .pc--edu-2 {
+    grid-column: 5 / 10;
+  }
+  .pc--edu-3 {
+    grid-column: 10 / 13;
+  }
+  .pc--edu-4 {
+    grid-column: 5 / 9;
+  }
+  .pc--edu-5 {
+    grid-column: 9 / 13;
+  }
+}
+
+@media (min-width: 1024px) {
+  .portfolio__group {
+    gap: 30px;
+  }
+}

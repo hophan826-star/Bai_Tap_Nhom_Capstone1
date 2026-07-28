@@ -1,0 +1,39 @@
+// biến dùng chung, dark mode ghi đè ở theme.js
+
+:root {
+    /* Color palette  */
+    --background: #fff;
+    --foreground: #686868;
+    --primary: #f7941e;
+    --primary-foreground: #f7941e;
+    --secondary: #1cbbb4;
+    --secondary-foreground: #1cbbb4;
+    --destructive: #ed145b;
+    --destructive-foreground: #ed145b;
+    --green: #73be48;
+    --green-foreground: #73be48;
+    --warm: #fff0e5;
+    /* --warm-2: #FFF6EE;  chưa dùng */
+    --cream-foreground: #fff;
+    --muted: #000;
+    --muted-foreground: #000;
+
+    --border-soft: #f2f2f2;
+    --text-slate: #385469;
+    --text-gray: #686868;
+
+    /* Fonts */
+    --font-body: "Nunito", sans-serif;
+    --font-heading: "Jost", sans-serif;
+    --font-accent: "Bubblegum Sans", cursive;
+
+    /* Shadows */
+    --shadow-3xl: 0px 4.8px 24.4px -6px rgba(19, 16, 34, 0.10);
+    --shadow-4xl: 0px 4.4px 20px -1px rgba(19, 16, 34, 0.05);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    --shadow-testimonial: 0px 0px 60px 0px rgba(0,0,0,.05);
+
+    /* Breakpoint container widths */
+    --container-max: 1290px;
+}
+

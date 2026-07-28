@@ -1,0 +1,176 @@
+.programs {
+    position: relative;
+}
+
+.programs__grid-wrap {
+    padding-left: 0;
+}
+
+.programs__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    row-gap: 30px;
+    column-gap: 20px;
+    padding-top: 40px;
+}
+
+.program-card {
+    position: relative;
+    border-radius: 10px;
+    background-color: var(--background);
+    border: 2px solid var(--border-soft);
+    padding: 16px;
+    transition: all 0.5s;
+}
+
+.program-card:hover {
+    box-shadow: var(--shadow-3xl);
+    border-color: transparent;
+}
+
+.program-card__icon {
+    max-width: 70px;
+    width: 100%;
+    max-height: 88px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 10px;
+    border: 1px solid var(--border-soft);
+    background-color: var(--background);
+    padding: 10px;
+    position: static;
+    transition: all 0.5s;
+    color: var(--green-foreground);
+}
+
+.program-card:hover .program-card__icon {
+    background-color: var(--green);
+    color: var(--cream-foreground);
+}
+
+.program-card__icon i {
+    font-size: 40px;
+}
+
+.program-card__body {
+    margin-top: 16px;
+}
+
+.program-card__title {
+    font-weight: 600;
+    font-size: 20px;
+    transition: all 0.5s;
+}
+
+.program-card:hover .program-card__title {
+    color: var(--green-foreground);
+}
+
+.program-card__text {
+    margin-top: 12px;
+}
+
+/* Nút "Read more" dùng lại nhiều nơi */
+.read-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.read-more__label,
+.read-more__icon {
+    transition: all 0.5s;
+}
+
+.program-card:hover .read-more__label,
+.program-card:hover .read-more__icon {
+    color: var(--green-foreground);
+}
+
+.program-card:hover .read-more__icon {
+    margin-left: 4px;
+}
+
+.programs__shape {
+    position: absolute;
+    top: 60px;
+    right: 44px;
+    z-index: -1;
+    max-width: 144px;
+    display: none;
+}
+
+.programs__shape img {
+    width: 100%;
+    height: auto;
+}
+
+@media (min-width: 640px) {
+    .program-card__icon {
+        padding: 14px;
+    }
+}
+
+@media (min-width: 768px) {
+    .programs__grid {
+        grid-template-columns: repeat(2, 1fr);
+        column-gap: 74px;
+    }
+
+    .program-card__icon {
+        max-width: 88px;
+    }
+
+    .program-card__icon i {
+        font-size: 60px;
+    }
+
+    .programs__shape {
+        display: block;
+    }
+}
+
+@media (min-width: 1024px) {
+    .programs__grid-wrap {
+        padding-left: 44px;
+    }
+
+    .programs__grid {
+        column-gap: 74px;
+        padding-top: 60px;
+    }
+
+    .program-card {
+        padding: 40px;
+    }
+
+    .program-card__icon {
+        position: absolute;
+        left: -44px;
+        top: 50%;
+        transform: translateY(-50%);
+    }
+
+    .program-card__body {
+        margin-top: 0;
+        padding-left: 44px;
+    }
+
+    .program-card__title {
+        font-size: 24px;
+    }
+
+    .program-card__text {
+        margin-top: 16px;
+    }
+
+    .read-more {
+        margin-top: 30px;
+    }
+
+    .programs__shape {
+        max-width: 100%;
+    }
+}

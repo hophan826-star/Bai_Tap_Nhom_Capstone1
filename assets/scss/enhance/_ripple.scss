@@ -1,0 +1,17 @@
+.ripple {
+    position: absolute;
+    border-radius: 50%;
+    transform: scale(0);
+    background: rgba(255, 255, 255, 0.55);
+    animation: ripple-out 0.65s var(--ease-out-soft);
+    pointer-events: none;
+    z-index: 1;
+}
+
+@keyframes ripple-out {
+    to {
+        transform: scale(3.2);
+        opacity: 0;
+    }
+}
+

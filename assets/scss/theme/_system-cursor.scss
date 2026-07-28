@@ -1,0 +1,13 @@
+body.has-custom-cursor.show-system-cursor,
+body.has-custom-cursor.show-system-cursor * {
+    cursor: auto !important;
+}
+
+body.has-custom-cursor.show-system-cursor .theme-toggle {
+    cursor: grab !important;
+}
+
+body.has-custom-cursor.show-system-cursor .theme-toggle.is-dragging {
+    cursor: grabbing !important;
+}
+

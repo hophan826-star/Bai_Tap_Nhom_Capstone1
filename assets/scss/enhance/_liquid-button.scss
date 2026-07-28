@@ -1,0 +1,49 @@
+/* 
+   Liquid Button - bản gốc của Tamino Martinius
+   https://dribbble.com/TaminoMartinius
+    */
+
+/*
+
+liquid-button - Liquid button - holder + canvas blob
+
+*/
+.liquid-holder {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+}
+
+/* Khi liquid bật (desktop): ẩn diện mạo nút gốc, giữ vùng bấm.
+   Canvas vẽ đè lên và bắt chuột */
+.liquid-holder.is-liquid-on .liquid-original.liquid-btn {
+  position: relative;
+  z-index: 1;
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  color: transparent !important;
+  transform: none !important;
+}
+
+.liquid-holder.is-liquid-on .liquid-original.liquid-btn::after {
+  display: none !important;
+}
+
+/* Canvas: JS đặt left/top = tâm nút gốc, transform lùi nửa kích thước
+   canvas để tâm canvas trùng tâm nút (blob nở đều, không lệch) */
+.liquid-canvas {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  pointer-events: auto;
+}
+
+/* Khi liquid TẮT (mobile/tablet): không có canvas, nút gốc hiển thị
+   bình thường - không cần thêm gì */
+
+body.has-custom-cursor .liquid-canvas {
+  cursor: none;
+}

@@ -1,0 +1,20 @@
+// thu gọn top-bar khi cuộn
+.header {
+    top: 0 !important; /* luôn dính đỉnh, không bao giờ âm */
+}
+
+.top-bar {
+    overflow: hidden;
+    max-height: 60px;
+    transition: max-height 0.4s var(--ease-out-soft),
+        opacity 0.3s ease, padding 0.3s ease;
+}
+
+/* Khi cuộn xuống: top-bar co lại & mờ đi, main-bar ở lại */
+.header.is-collapsed .top-bar {
+    max-height: 0;
+    opacity: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+}
+

@@ -1,0 +1,82 @@
+// hover card: tilt + nâng nổi
+.program-card,
+.team-card,
+.service-card,
+.blog-card,
+.blog-card--feature,
+.counter-card {
+    transition: transform var(--dur-fast) var(--ease-out-soft), box-shadow var(--dur-fast) ease;
+    transform-style: preserve-3d;
+    will-change: transform;
+}
+
+/* Nâng nhẹ khi hover cho card chưa có hiệu ứng nâng */
+.counter-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-3xl);
+    border-color: transparent;
+}
+
+.blog-card:hover,
+.blog-card--feature:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 24px 50px -20px rgba(19, 16, 34, 0.22);
+}
+
+/* Ảnh trong blog card phóng nhẹ khi hover */
+.blog-card__media {
+    overflow: hidden;
+    border-radius: 6px;
+}
+
+.blog-card--feature .blog-card__media {
+    border-radius: 10px 10px 0 0;
+}
+
+.blog-card__img {
+    transition: transform 0.7s var(--ease-out-soft);
+}
+
+.blog-card:hover .blog-card__img,
+.blog-card--feature:hover .blog-card__img {
+    transform: scale(1.08);
+}
+
+/* Icon program nảy khi hover */
+.program-card__icon {
+    transition:
+        transform var(--dur-fast) var(--ease-bounce),
+        background-color 0.5s ease,
+        color 0.5s ease;
+}
+
+.program-card:hover .program-card__icon {
+    transform: translateY(-50%) scale(1.12) rotate(-6deg);
+}
+
+@media (max-width: 1023px) {
+    .program-card:hover .program-card__icon {
+        transform: scale(1.12) rotate(-6deg);
+    }
+}
+
+/* Counter icon quay nhẹ + đổ bóng màu */
+.counter-card__icon {
+    transition: transform var(--dur-fast) var(--ease-bounce);
+}
+
+.counter-card:hover .counter-card__icon {
+    transform: rotate(8deg) scale(1.08);
+}
+
+/* Service card icon nảy */
+.service-card__icon {
+    display: inline-block;
+    transition: transform var(--dur-fast) var(--ease-bounce);
+}
+
+.service-card:hover .service-card__icon,
+.service-swiper .swiper-slide-active .service-card__icon {
+    transform: translateY(-6px) scale(1.1);
+}
+

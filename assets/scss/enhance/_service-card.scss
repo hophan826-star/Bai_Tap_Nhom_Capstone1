@@ -1,0 +1,85 @@
+// nền/viền + màu icon từng card (light)
+/* phải !important vì bị style.css đè, chưa kịp sửa gốc */
+.services__inner::after {
+    background: linear-gradient(135deg, #fff0e5 0%, #d5f4f2 100%) !important;
+}
+
+.service-card {
+    background-color: #ffffff;
+    border: 2px solid #e9eef0;
+}
+
+.service-card:hover,
+.service-swiper .swiper-slide-active > .service-card {
+    background-color: #ffffff;
+    border-color: var(--secondary);
+    box-shadow: 0 20px 44px -18px rgba(28, 187, 180, 0.45);
+}
+
+/* Slide & card đồng đều chiều cao, căn giữa dọc */
+.service-swiper .swiper-slide {
+    height: auto;
+    display: flex;
+    align-items: center;
+}
+
+.service-card {
+    width: 100%;
+    min-height: 320px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* Icon trong khối tròn - MỖI CARD MỘT MÀU thương hiệu */
+.service-card__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 92px;
+    height: 92px;
+    border-radius: 20px;
+    font-size: 46px !important;
+    transition: transform var(--dur-fast) var(--ease-bounce),
+        background var(--theme-ease), color var(--theme-ease);
+}
+
+/* variant màu icon */
+.service-card__icon.sc--primary {
+    background: rgba(247, 148, 30, 0.15);
+    color: var(--primary);
+}
+.service-card__icon.sc--secondary {
+    background: rgba(28, 187, 180, 0.15);
+    color: var(--secondary);
+}
+.service-card__icon.sc--destructive {
+    background: rgba(237, 20, 91, 0.15);
+    color: var(--destructive);
+}
+.service-card__icon.sc--green {
+    background: rgba(115, 190, 72, 0.15);
+    color: var(--green);
+}
+
+/* Khi active/hover: khối icon tô đầy màu của chính nó, chữ trắng */
+.service-card:hover .service-card__icon.sc--primary,
+.service-swiper .swiper-slide-active .service-card__icon.sc--primary {
+    background: var(--primary);
+    color: #fff;
+}
+.service-card:hover .service-card__icon.sc--secondary,
+.service-swiper .swiper-slide-active .service-card__icon.sc--secondary {
+    background: var(--secondary);
+    color: #fff;
+}
+.service-card:hover .service-card__icon.sc--destructive,
+.service-swiper .swiper-slide-active .service-card__icon.sc--destructive {
+    background: var(--destructive);
+    color: #fff;
+}
+.service-card:hover .service-card__icon.sc--green,
+.service-swiper .swiper-slide-active .service-card__icon.sc--green {
+    background: var(--green);
+    color: #fff;
+}

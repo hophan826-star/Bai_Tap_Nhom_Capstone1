@@ -1,0 +1,118 @@
+.faq__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    align-items: center;
+    gap: 30px;
+}
+
+.faq__media {
+    max-width: 528px;
+    margin-inline: auto;
+}
+
+.faq__head {
+    padding-bottom: 40px;
+}
+
+.accordion-item {
+    border-radius: 6px;
+    border: 2px solid var(--border-soft);
+    padding: 15px 20px;
+}
+
+.accordion-item + .accordion-item {
+    margin-top: 30px;
+}
+
+.accordion-item__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+}
+
+.accordion-item__title {
+    font-weight: 700;
+    font-size: 17px;
+    line-height: 120%;
+}
+
+.accordion-item__icon {
+    background-color: var(--primary);
+    border-radius: 6px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px 11px;
+    width: 32px;
+    height: 32px;
+    transition: all 0.5s;
+    flex-shrink: 0;
+}
+
+.accordion-item__icon i {
+    color: var(--cream-foreground);
+}
+
+.accordion-item__icon .fa-minus {
+    display: none;
+}
+
+.accordion-item__body {
+    max-height: 0;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.5s;
+    overflow: hidden;
+}
+
+.accordion-item__body-inner {
+    padding-top: 20px;
+}
+
+/* Trạng thái mở */
+.accordion-item[data-open="true"] .accordion-item__body {
+    opacity: 1;
+    visibility: visible;
+    max-height: 160px;
+}
+
+.accordion-item[data-open="true"] .accordion-item__icon {
+    background-color: var(--secondary);
+}
+
+.accordion-item[data-open="true"] .accordion-item__icon .fa-minus {
+    display: block;
+}
+
+.accordion-item[data-open="true"] .accordion-item__icon .fa-plus {
+    display: none;
+}
+
+@media (min-width: 1024px) {
+    .faq__grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .faq__media {
+        max-width: 100%;
+    }
+
+    .faq__head {
+        max-width: 520px;
+    }
+
+    .accordion-item {
+        padding-left: 30px;
+    }
+
+    .accordion-item__title {
+        font-size: 20px;
+        line-height: 130%;
+    }
+
+    .accordion-item__icon {
+        width: 40px;
+        height: 40px;
+    }
+}

@@ -1,0 +1,186 @@
+// dark mode: ghi đè token + màu section
+:root {
+    /* Thời lượng cho toàn bộ việc đổi theme */
+    --theme-ease: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+ 
+    /* màu thanh cuộn theo theme */
+    --scroll-track: #fff2e6;
+    --scroll-thumb: linear-gradient(180deg, #f7941e, #ed145b);
+}
+ 
+/* Mọi phần tử đổi màu theo theme */
+body,
+.top-bar,
+.main-bar,
+.header,
+.banner,
+.services,
+.services__inner::after,
+.student-age__band,
+.blog__band,
+.newsletter,
+.footer,
+.portfolio-card,
+.portfolio-card__link,
+.program-card,
+.program-card__icon,
+.program-card__icon i,
+.team-card,
+.blog-card,
+.blog-card--feature,
+.counter-card,
+.counter-card__icon,
+.accordion-item,
+.testimonial-card__inner,
+.about__badge,
+.about__badge--warm,
+.about__badge--card,
+.service-card,
+.service-card__icon,
+.offcanvas,
+.nav__dropdown,
+.section-head__title,
+.newsletter__input,
+.search-form__input,
+.footer__contact-icon,
+.btn--outline,
+.top-bar__social-link,
+.footer__social-link,
+p, h1, h2, h3, h4, h5, h6, a, span, li, i {
+    transition:
+        background-color var(--theme-ease),
+        color var(--theme-ease),
+        border-color var(--theme-ease),
+        box-shadow var(--theme-ease),
+        filter var(--theme-ease);
+}
+ 
+/* Ảnh dịu màu trong dark cũng theo cùng nhịp */
+.banner__painting img,
+.about__photo,
+.portfolio-card__img,
+.blog-card__img,
+.team-card__photo,
+.faq__media img {
+    transition: filter var(--theme-ease);
+}
+ 
+body.dark {
+    --background: #14161c;
+    --foreground: #b5bac6;
+    --warm: #1d2029;
+    --cream-foreground: #f4f6fb;
+    --muted: #f4f6fb;
+    --muted-foreground: #eef1f7;
+ 
+    --border-soft: #2a2e3a;
+    --text-slate: #cdd6e6;
+    --text-gray: #aeb4c2;
+ 
+    /* giữ màu thương hiệu (primary/secondary/destructive/green) như cũ */
+ 
+    --shadow-3xl: 0px 4.8px 24.4px -6px rgba(0, 0, 0, 0.5);
+    --shadow-4xl: 0px 4.4px 20px -1px rgba(0, 0, 0, 0.4);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.5), 0 2px 4px -2px rgb(0 0 0 / 0.5);
+    --shadow-testimonial: 0px 0px 60px 0px rgba(0, 0, 0, 0.45);
+ 
+    /* màu thanh cuộn theo theme (dark) */
+    --scroll-track: #1d2029;
+    --scroll-thumb: linear-gradient(180deg, #1cbbb4, #8f17e1);
+ 
+    background-color: var(--background);
+    color: var(--muted-foreground);
+}
+ 
+/* Nền trắng → nền tối */
+body.dark .main-bar,
+body.dark .program-card,
+body.dark .team-card,
+body.dark .blog-card,
+body.dark .blog-card--feature,
+body.dark .testimonial-card__inner,
+body.dark .about__badge--card,
+body.dark .offcanvas,
+body.dark .nav__dropdown,
+body.dark .portfolio-card__link,
+body.dark .counter-card {
+    background-color: #1b1e27 !important;
+}
+ 
+/* Vùng warm  */
+body.dark .banner,
+body.dark .services,
+body.dark .student-age__band,
+body.dark .about__badge--warm,
+body.dark .team-card__social-link,
+body.dark .footer__social-link {
+    background-color: #1d2029 !important;
+}
+ 
+/* Chữ đậm */
+body.dark h1,
+body.dark h2,
+body.dark h3,
+body.dark h4,
+body.dark h5,
+body.dark h6,
+body.dark .brand__name,
+body.dark .accordion-item__title,
+body.dark .banner__title {
+    color: var(--muted-foreground) !important;
+}
+ 
+/* Chữ phụ */
+body.dark p,
+body.dark .footer__link,
+body.dark .footer__contact-item,
+body.dark .nav__link,
+body.dark .offcanvas-menu__link {
+    color: var(--foreground) !important;
+}
+ 
+/* Viền nhạt */
+body.dark .counter-card,
+body.dark .program-card,
+body.dark .accordion-item,
+body.dark .testimonial-card__inner,
+body.dark .btn--outline,
+body.dark .footer__contact-icon {
+    border-color: var(--border-soft) !important;
+}
+ 
+/* Blog band & newsletter gradient */
+body.dark .blog__band {
+    background: linear-gradient(180deg, #1d2029 0%, rgba(20, 22, 28, 0) 100%) !important;
+}
+ 
+body.dark .newsletter {
+    background: linear-gradient(180deg, rgba(20, 22, 28, 0) 0%, #10241f 100%) !important;
+}
+ 
+body.dark .footer {
+    background-color: #101219;
+}
+ 
+/* Input nền tối */
+body.dark .newsletter__input,
+body.dark .search-form__input {
+    background-color: #1b1e27;
+    color: var(--muted-foreground);
+    border-color: var(--border-soft);
+}
+ 
+/* Header khi ghim */
+body.dark .header.header-pinned .main-bar {
+    box-shadow: 0 4px 20px -4px rgba(0, 0, 0, 0.6);
+}
+ 
+/* Ảnh dịu bớt chói trong dark */
+body.dark .banner__painting img,
+body.dark .about__photo,
+body.dark .portfolio-card__img,
+body.dark .blog-card__img,
+body.dark .team-card__photo,
+body.dark .faq__media img {
+    filter: brightness(0.86) saturate(1.05);
+}

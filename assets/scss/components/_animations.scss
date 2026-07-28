@@ -1,0 +1,41 @@
+// keyframes cho mấy cái shape trang trí
+@keyframes left-right {
+    50% {
+        transform: translateX(14px);
+    }
+}
+
+.animate-left-right {
+    animation: left-right 2s linear infinite;
+}
+
+@keyframes left-right-2 {
+    50% {
+        transform: translateX(-40px);
+    }
+}
+
+.animate-left-right-2 {
+    animation: left-right-2 4s linear infinite;
+}
+
+@keyframes skw {
+    50% {
+        transform: skewX(5deg);
+    }
+}
+
+.animate-skw {
+    animation: skw 2s linear infinite;
+}
+
+@keyframes up-down {
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.animate-up-down {
+    animation: up-down 2s linear infinite;
+}
+
